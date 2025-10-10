@@ -2,11 +2,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy import stats
 
-plt.rcParams["font.family"] = "serif"
-plt.rcParams["font.serif"] = ["Times New Roman"]
+# plt.rcParams["font.family"] = "serif"
+# plt.rcParams["font.serif"] = ["Times New Roman"]
 
 tabla = np.loadtxt("mediciones_10_grados.txt")
-# tabla = np.round(tabla, decimals=2)
+tabla = np.round(tabla, decimals=2)
 
 n, bins, edges = plt.hist(tabla, bins=20, edgecolor="black")
 
@@ -22,15 +22,20 @@ plt.show()
 
 mean, std_dev = stats.norm.fit(tabla)
 
-mean = round(mean, 4)
+mean = round(mean, 2)
 std_dev = round(std_dev, 5)
 alpha = std_dev / 10
-
+l = 1.02
+delta_l = 0.004
+g = 4 * np.pi**2 * l / mean**2
+delta_g = delta_l / l + 2 * alpha / mean
 print("PROMEDIO: ", mean)
 print("STD", std_dev)
 print("ALPHA", std_dev / 10)
-print(f"G = {4 * np.pi**2 * 1 / mean**2}")
-print(f"DELTA G = {0.4 / 100 + 2 * alpha / mean}")
+print(f"G = {g}")
+print(f"DELTA G / G = {delta_g}")
+print(f"DELTA G = {delta_g * g}")
+print(f"MAX G = {g + delta_g * g}")
 
 # xmin, xmax = plt.xlim()
 # x = np.linspace(xmin, xmax, 20)
